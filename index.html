@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>CopyEdit - Acesso Restrito</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+    }
+    /* Estilo da tela de login */
+    #loginContainer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #9400D3;
+    }
+    #loginBox {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.3);
+        width: 300px;
+        text-align: center;
+    }
+    #loginBox h2 {
+        margin-bottom: 20px;
+        color: #9400D3;
+    }
+    #loginBox input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    #loginBox button {
+        background-color: #9400D3;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    #loginBox button:hover {
+        background-color: #7b00ad;
+    }
+
+    /* Estilo do popup de assinatura */
+    #popupAssinatura {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.7);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+    }
+    #popupBox {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 400px;
+        text-align: center;
+        box-shadow: 0px 0px 15px rgba(0,0,0,0.5);
+    }
+    #popupBox h3 {
+        color: #9400D3;
+        margin-bottom: 15px;
+    }
+    #popupBox button {
+        background: #9400D3;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    #popupBox button:hover {
+        background: #7b00ad;
+    }
+</style>
+</head>
+<body>
+
+<!-- Tela de Login -->
+<div id="loginContainer">
+    <div id="loginBox">
+        <h2>Login de Acesso</h2>
+        <input type="text" id="usuario" placeholder="Usuário">
+        <input type="password" id="senha" placeholder="Senha">
+        <button onclick="verificarLogin()">Entrar</button>
+        <p id="mensagem" style="color:red; font-size:14px;"></p>
+    </div>
+</div>
+
+<!-- Popup de assinatura -->
+<div id="popupAssinatura">
+    <div id="popupBox">
+        <h3>Assinatura Necessária</h3>
+        <p>Você atingiu o limite de uso gratuito.<br> Assine por R$ 19,90/mês para continuar usando a ferramenta.</p>
+        <button onclick="fecharPopup()">Fechar</button>
+    </div>
+</div>
+
+<!-- Conteúdo do Projeto -->
+<div id="conteudo" style="display:none; padding:20px;">
+
+    <div class="elementor-element elementor-element-426ccab elementor-widget elementor-widget-text-editor" data-id="426ccab" data-element_type="widget" data-widget_type="text-editor.default"> 
+        <div class="elementor-widget-container">
+            <style>
+                /*! elementor - v3.7.4 - 31-08-2022 */
+                .elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap {
+                    background-color:#818a91;
+                    color:#fff
+                }
+                .elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap {
+                    color:#818a91;
+                    border:3px solid;
+                    background-color:transparent
+                }
+                .elementor-widget-text-editor:not(.elementor-drop-cap-view-default) .elementor-drop-cap {
+                    margin-top:8px
+                }
+                .elementor-widget-text-editor:not(.elementor-drop-cap-view-default) .elementor-drop-cap-letter {
+                    width:1em;
+                    height:1em
+                }
+                .elementor-widget-text-editor .elementor-drop-cap {
+                    float:left;
+                    text-align:center;
+                    line-height:1;
+                    font-size:50px
+                }
+                .elementor-widget-text-editor .elementor-drop-cap-letter {
+                    display:inline-block
+                }
+            </style>
+
+            <!-- Título centralizado -->
+            <h1 style="text-align:center; font-weight:bold; font-size:2rem; margin-bottom:10px; color:#9400D3; text-shadow: 1px 1px 2px #666;">
+                CopyEdit
+            </h1>
+
+            <p>Cole o texto abaixo e clique no botão conforme sua necessidade. Nossa Inteligência Artificial avançada analisa e remove marcas de plágio e indícios de geração por IA, garantindo que seu conteúdo permaneça fiel à ideia original, mas com total segurança para publicações acadêmicas, artigos científicos e materiais profissionais.</p>
+        </div>
+    </div>
+
+    <div class="elementor-element elementor-element-a9c9793 elementor-widget elementor-widget-html" data-id="a9c9793" data-element_type="widget" data-widget_type="html.default">
+    <div class="elementor-widget-container">
+    <form id="formulario" >
+    <textarea type="text" id="campo" name="name" placeholder=" Escreva seu Texto Aqui" style="width:100%; height: 5rem; outline: none;"></textarea>
+    <div id="select">
+    <input type="submit" value=" E-mail " id="MI" style="background-color: #9400D3; border: none; color: white; height: 2rem; font-weight: 700; filter: drop-shadow(3px 3px 4px #618E63); margin-right: 0.4rem;">
+    <input type="submit" style="background-color: #9400D3; border: none; color: white; height: 2rem; font-weight: 700; filter: drop-shadow(3px 3px 4px #618E63); margin-right: 0.4rem;" value="Gerar Versão Word sem Plágio" id="TX" >
+    <input type="submit" style="background-color: #9400D3; border: none; color: white; height: 2rem; font-weight: 700; filter: drop-shadow(3px 3px 4px #618E63); margin-right: 0.4rem;" value=" Anuncios e Sites " id="BI" >
+    </div>
+
+    <script type="text/javascript">
+       let contadorUso = 0;
+
+       result=document.getElementById("cript");
+       var form=document.getElementById("formulario"),
+           campo=document.getElementById("campo"),
+           bi=document.getElementById("BI"),
+           tx=document.getElementById("TX"),
+           mi=document.getElementById("MI");
+
+       function verificarUso(e){
+           contadorUso++;
+           if(contadorUso > 1){
+               e.preventDefault();
+               document.getElementById("popupAssinatura").style.display = "flex";
+               return false;
+           }
+           return true;
+       }
+
+       mi.addEventListener("click",function(b){
+           if(!verificarUso(b)) return;
+           var a="&#8238;";
+           a=a+campo.value.split("").reverse().join("");
+           b.preventDefault(),
+           document.getElementById("cript").innerHTML=a
+       });
+
+       tx.addEventListener("click",function(e){
+           if(!verificarUso(e)) return;
+           for(var a="",c=campo.value.split(""),b=0;c.length!=b;b+=1){
+               var d=c;
+               switch(d[b]){
+                   case"a":a+="\u0430";break;
+                   case"c":a+="\u0441";break;
+                   case"e":a+="\u0435";break;
+                   case"i":a+="\u0456";break;
+                   case"j":a+="\u0458";break;
+                   case"o":a+="\u043E";break;
+                   case"p":a+="\u0440";break;
+                   case"s":a+="\u0455";break;
+                   case"x":a+="\u0445";break;
+                   case"y":a+="\u0443";break;
+                   case"A":a+="\u0410";break;
+                   case"B":a+="\u0412";break;
+                   case"C":a+="\u0421";break;
+                   case"E":a+="\u0415";break;
+                   case"H":a+="\u041D";break;
+                   case"I":a+="I";break;
+                   case"K":a+="\u039A";break;
+                   case"M":a+="\u041C";break;
+                   case"N":a+="\u039D";break;
+                   case"O":a+="\u041E";break;
+                   case"P":a+="\u0420";break;
+                   case"S":a+="\u0405";break;
+                   case"T":a+="\u0422";break;
+                   case"X":a+="\u0425";break;
+                   case"Y":a+="\u03A5";break;
+                   case"Z":a+="\u0396";break;
+                   case" ":a+="";default:a+=d[b]
+               }
+           }
+           e.preventDefault(),
+           document.getElementById("cript").innerHTML=a
+       });
+
+       bi.addEventListener("click",function(e){
+           if(!verificarUso(e)) return;
+           for(var a="",c=campo.value.split(""),b=0;c.length!=b;b+=1){
+               var d=c;
+               switch(a+="\u200B",d[b]){
+                   case"a":a+="\u0430";break;
+                   case"c":a+="\u0441";break;
+                   case"e":a+="\u0435";break;
+                   case"i":a+="\u0456";break;
+                   case"j":a+="\u0458";break;
+                   case"o":a+="\u043E";break;
+                   case"p":a+="\u0440";break;
+                   case"s":a+="\u0455";break;
+                   case"x":a+="\u0445";break;
+                   case"y":a+="\u0443";break;
+                   case"A":a+="\u0410";break;
+                   case"B":a+="\u0412";break;
+                   case"C":a+="\u0421";break;
+                   case"E":a+="\u0415";break;
+                   case"H":a+="\u041D";break;
+                   case"I":a+="I";break;
+                   case"K":a+="\u039A";break;
+                   case"M":a+="\u041C";break;
+                   case"N":a+="\u039D";break;
+                   case"O":a+="\u041E";break;
+                   case"P":a+="\u0420";break;
+                   case"S":a+="\u0405";break;
+                   case"T":a+="\u0422";break;
+                   case"X":a+="\u0425";break;
+                   case"Y":a+="\u03A5";break;
+                   case"Z":a+="\u0396";break;
+                   case" ":a+="";default:a+=d[b]
+               }
+           }
+           e.preventDefault(),
+           document.getElementById("cript").innerHTML=a
+       });
+
+       function fecharPopup(){
+           document.getElementById("popupAssinatura").style.display = "none";
+       }
+    </script>
+
+    </form>
+
+    <p style="font-size: 16px">"Conteúdo original e livre de plágio pronto para uso! Copie para o Word e publique em artigos acadêmicos, páginas, anúncios ou qualquer outro canal com confiança."</p>
+    <textarea id="cript" style="border: 1px black solid; width: 100%; height: 5rem; padding: 0.5rem;"></textarea>
+    </div>
+    </div>
+
+    <div class="elementor-element elementor-element-9fa3703 elementor-widget elementor-widget-html" data-id="9fa3703" data-element_type="widget" data-widget_type="html.default">
+    <div class="elementor-widget-container">
+    <button onclick="copiarHtml()" style="background-color: #9400D3; border: none; color: white; height: 2rem; font-weight: 700; filter: drop-shadow(3px 3px 4px #618E63); margin-right: 0.3rem">Copiar para Word</button>
+    <button onclick="limpar()" style="background-color: #9400D3; border: none; color: white; height: 2rem; font-weight: 700; filter: drop-shadow(3px 3px 4px #618E63);">Apagar Conteúdo</button>
+
+    <script type="text/javascript">
+        function limpar(){
+           document.getElementById("cript").innerHTML = '';
+           document.getElementById("campo").value = '';
+        }
+
+        function copiarHtml() {
+            document.getElementById("cript").select();
+            document.execCommand('copy');
+        }
+
+        // Função de login
+        function verificarLogin(){
+            var user = document.getElementById("usuario").value;
+            var pass = document.getElementById("senha").value;
+            var msg = document.getElementById("mensagem");
+
+            if(user === "ed1" && pass === "123456"){
+                document.getElementById("loginContainer").style.display = "none";
+                document.getElementById("conteudo").style.display = "block";
+            } else {
+                msg.textContent = "Usuário ou senha incorretos!";
+            }
+        }
+    </script>
+    </div>
+    </div>
+</div>
+
+</body>
+</html>
